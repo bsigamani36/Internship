@@ -1,0 +1,179 @@
+
+# Day 05 – Database Normalization and Integrity Constraints
+
+## 1. Overview
+
+Today, I studied database normalization techniques and integrity constraints in SQL Server.
+
+Normalization helps arrange database information into separate tables to avoid unnecessary duplication.
+
+Integrity constraints ensure that the stored information follows specific rules and remains accurate.
+
+## 2. Normalization Techniques
+
+Normalization is useful for:
+- Avoiding repeated information.
+- Improving data organization.
+- Maintaining accurate records.
+- Reducing database inconsistencies.
+
+### First Normal Form (1NF)
+
+A table follows 1NF when:
+- Each field contains only one value.
+- Every record is unique.
+- Repeated columns are avoided.
+
+Example:
+
+```sql
+CREATE TABLE CourseDetails (
+    CourseID INT PRIMARY KEY,
+    CourseTitle VARCHAR(50),
+    Duration VARCHAR(30)
+);
+```
+
+### Second Normal Form (2NF)
+
+A table follows 2NF when:
+- It satisfies 1NF.
+- Every non-key attribute depends on the entire primary key.
+- Partial dependencies are eliminated.
+
+### Third Normal Form (3NF)
+
+A table follows 3NF when:
+- It satisfies 2NF.
+- Non-key attributes depend directly on the primary key.
+- Transitive dependencies are removed.
+
+## 3. Integrity Constraints
+
+### Primary Key
+
+Uniquely identifies each record in a table.
+
+```sql
+CREATE TABLE Branches (
+    BranchCode INT PRIMARY KEY,
+    BranchName VARCHAR(50)
+);
+```
+
+### Foreign Key
+
+Creates a relationship between two tables.
+
+```sql
+CREATE TABLE TeamMembers (
+    MemberCode INT PRIMARY KEY,
+    MemberName VARCHAR(50),
+    BranchCode INT,
+    FOREIGN KEY (BranchCode) REFERENCES Branches(BranchCode)
+);
+```
+
+### UNIQUE Constraint
+
+Prevents duplicate values.
+
+```sql
+CREATE TABLE Accounts (
+    AccountID INT PRIMARY KEY,
+    EmailAddress VARCHAR(100) UNIQUE
+);
+```
+
+### NOT NULL Constraint
+
+Ensures that a field always contains a value.
+
+```sql
+CREATE TABLE Learners (
+    LearnerID INT PRIMARY KEY,
+    LearnerName VARCHAR(50) NOT NULL
+);
+```
+
+### CHECK Constraint
+
+Allows only values that satisfy a specified condition.
+
+```sql
+CREATE TABLE Trainers (
+    TrainerID INT PRIMARY KEY,
+    Experience INT CHECK (Experience >= 0)
+);
+```
+
+### DEFAULT Constraint
+
+Provides an automatic value when no value is specified.
+
+```sql
+CREATE TABLE Purchases (
+    PurchaseID INT PRIMARY KEY,
+    OrderStatus VARCHAR(20) DEFAULT 'Pending'
+);
+```
+
+## 4. Practical Implementation
+
+```sql
+CREATE TABLE Branches (
+    BranchCode INT PRIMARY KEY,
+    BranchName VARCHAR(50) UNIQUE
+);
+
+CREATE TABLE TeamMembers (
+    MemberCode INT PRIMARY KEY,
+    MemberName VARCHAR(50) NOT NULL,
+    Experience INT CHECK (Experience >= 0),
+    MonthlyPay DECIMAL(10,2),
+    BranchCode INT,
+    WorkStatus VARCHAR(20) DEFAULT 'Active',
+    FOREIGN KEY (BranchCode) REFERENCES Branches(BranchCode)
+);
+
+INSERT INTO Branches
+VALUES
+(1, 'Development'),
+(2, 'Testing');
+
+INSERT INTO TeamMembers
+(MemberCode, MemberName, Experience, MonthlyPay, BranchCode)
+VALUES
+(201, 'Kavin', 2, 28000, 1),
+(202, 'Meena', 3, 32000, 2);
+
+SELECT * FROM Branches;
+
+SELECT * FROM TeamMembers;
+```
+
+## 5. Learning Outcomes
+
+- Understood the purpose of database normalization.
+- Explored the features of 1NF, 2NF and 3NF.
+- Learned how to eliminate duplicate information.
+- Practiced creating tables with primary keys.
+- Understood foreign key relationships.
+- Implemented UNIQUE and NOT NULL constraints.
+- Practiced CHECK and DEFAULT constraints.
+- Improved understanding of database integrity.
+
+## 6. Technologies Used
+
+- Microsoft SQL Server
+- DBeaver
+- Docker Desktop
+
+## 7. Conclusion
+
+Today, I gained knowledge of database normalization and integrity constraints. I practiced different SQL commands and learned how to create well-organized tables while maintaining accuracy and consistency in database records.
+```
+
+**GitHub file name:** `README.md`
+
+Ippo indha content-ah Day 05 folder-la paste pannalaam. All example names and identifiers changed. 👍
